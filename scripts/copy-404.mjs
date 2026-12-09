@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync } from "node:fs";
 
-const routes = ["services", "looks", "team", "reviews", "contact"];
+const routes = ["services", "looks", "studio", "team", "contact"];
 
 for (const route of routes) {
   mkdirSync(`docs/${route}`, { recursive: true });
