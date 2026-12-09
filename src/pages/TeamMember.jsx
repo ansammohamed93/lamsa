@@ -15,55 +15,51 @@ export default function TeamMember() {
 
   if (!person) {
     return (
-      <main id="main" className="page wrap">
-        <p className="page-lead">{t.looks.empty}</p>
-        <Link to="/team" className="link-more">
-          {t.nav.team}
-        </Link>
+      <main id="main" className="roster">
+        <div className="wrap">
+          <p className="roster-lead">{t.looks.empty}</p>
+          <Link to="/team" className="roster-row__cta">
+            {t.nav.team}
+          </Link>
+        </div>
       </main>
     );
   }
 
-  const otherSlugs = teamSlugs.filter((s) => s !== slug);
-  const others = otherSlugs.map((s) => ({
-    slug: s,
-    person: t.team.items[teamSlugs.indexOf(s)],
-  }));
+  const others = teamSlugs
+    .filter((entry) => entry !== slug)
+    .map((entry) => ({ slug: entry, person: t.team.items[teamSlugs.indexOf(entry)] }));
 
   return (
-    <main id="main" className="page">
+    <main id="main" className="profile">
       <div className="wrap">
-        <nav className="crumbs">
+        <nav className="ledger-crumbs">
           <Link to="/team">{t.nav.team}</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <span>{person.role}</span>
         </nav>
 
-        <div className="member-split">
-          <div className="member-photo">
+        <div className="profile-split">
+          <div className="profile-photo">
             <img src={teamPhotos[slug]} alt={person.name} />
           </div>
-          <div className="member-body">
+          <div className="profile-body">
             <h1>{person.name}</h1>
-            <p className="team-role">{person.role}</p>
-            <p className="page-lead">{person.bio}</p>
-            <ul className="tag-row">
-              {person.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
-              ))}
-            </ul>
-            <p className="member-years">
+            <p className="roster-row__role">{person.role}</p>
+            <p className="roster-lead">{person.bio}</p>
+            <p className="roster-row__tags">{person.tags.join(" · ")}</p>
+            <p className="profile-years">
               {person.years} {t.team.yearsLabel}
             </p>
-            <div className="hero-actions">
+            <div className="profile-actions">
               <Link to="/contact" className="btn">
                 {t.common.book}
               </Link>
               <a
-                href={`https://wa.me/${site.whatsapp}`}
+                className="roster-row__cta"
+                href={"https://wa.me/" + site.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost"
               >
                 {t.common.whatsapp}
               </a>
@@ -71,15 +67,15 @@ export default function TeamMember() {
           </div>
         </div>
 
-        <section className="detail-more">
+        <section className="profile-others">
           <h2>{t.team.eyebrow}</h2>
-          <ul className="member-others">
-            {others.map(({ slug: s, person: p }) => (
-              <li key={s}>
-                <Link to={`/team/${s}`}>
-                  <img src={teamPhotos[s]} alt={p.name} loading="lazy" />
-                  <span>{p.name}</span>
-                  <span className="team-role">{p.role}</span>
+          <ul>
+            {others.map((entry) => (
+              <li key={entry.slug}>
+                <Link to={"/team/" + entry.slug}>
+                  <img src={teamPhotos[entry.slug]} alt={entry.person.name} loading="lazy" />
+                  <span className="profile-others__name">{entry.person.name}</span>
+                  <span className="profile-others__role">{entry.person.role}</span>
                 </Link>
               </li>
             ))}

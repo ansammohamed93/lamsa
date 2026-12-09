@@ -12,42 +12,40 @@ export default function Team() {
   usePageTitle(t.nav.team);
 
   return (
-    <main id="main" className="page">
+    <main id="main" className="roster">
       <div className="wrap">
-        <header className="page-head">
+        <header className="roster-head">
           <p className="eyebrow">{page.eyebrow}</p>
           <h1>{page.title}</h1>
-          <p className="page-lead">{page.subtitle}</p>
+          <p className="roster-lead">{page.subtitle}</p>
         </header>
 
-        <div className="team-list">
-          {page.items.map((person, i) => {
-            const slug = teamSlugs[i];
-            return (
-              <Reveal key={slug} className="team-row" delay={i * 70}>
-                <div className="team-row-photo">
-                  <img src={teamPhotos[slug]} alt={person.name} loading="lazy" />
-                </div>
-                <div className="team-row-body">
-                  <h2>{person.name}</h2>
-                  <p className="team-role">{person.role}</p>
-                  <p className="team-row-bio">{person.bio}</p>
-                  <ul className="tag-row">
-                    {person.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                  <p className="team-row-years">
+        {page.items.map((person, index) => {
+          const slug = teamSlugs[index];
+          return (
+            <Reveal as="article" key={slug} className="roster-row" delay={index * 70}>
+              <Link to={"/team/" + slug} className="roster-row__photo" aria-label={person.name}>
+                <img src={teamPhotos[slug]} alt={person.name} loading="lazy" />
+              </Link>
+              <div className="roster-row__body">
+                <h2>
+                  <Link to={"/team/" + slug}>{person.name}</Link>
+                </h2>
+                <p className="roster-row__role">{person.role}</p>
+                <p className="roster-row__bio">{person.bio}</p>
+                <p className="roster-row__tags">{person.tags.join(" · ")}</p>
+                <div className="roster-row__foot">
+                  <span className="roster-row__years">
                     {person.years} {page.yearsLabel}
-                  </p>
-                  <Link to={`/team/${slug}`} className="btn btn-ghost">
+                  </span>
+                  <Link to="/contact" className="roster-row__cta">
                     {page.bookWith} {person.name.split(" ")[0]}
                   </Link>
                 </div>
-              </Reveal>
-            );
-          })}
-        </div>
+              </div>
+            </Reveal>
+          );
+        })}
       </div>
     </main>
   );
