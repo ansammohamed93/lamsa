@@ -1,0 +1,42 @@
+:root {
+  --cream: #fbf6f0;
+  --cream-2: #f4ebe1;
+  --sand: #e8d8c7;
+  --ink: #241b1a;
+  --ink-soft: #5d4c48;
+  --line: #e0d0c0;
+  --rose: #b2605f;
+  --rose-deep: #8d4443;
+  --gold: #a8814b;
+
+  --bg: var(--cream);
+  --bg-alt: var(--cream-2);
+  --surface: #fffdfa;
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --border: var(--line);
+  --accent: var(--rose);
+  --accent-text: #fff8f3;
+  --shadow: 0 18px 40px -28px rgba(70, 40, 35, 0.45);
+
+  --font-body: "Tajawal", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Tajawal", serif;
+
+  --wrap: 1160px;
+  --gutter: clamp(1.1rem, 4vw, 3.5rem);
+  --radius: 22px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  --bg: #191214;
+  --bg-alt: #211a1c;
+  --surface: #241c1f;
+  --text: #f6ece6;
+  --text-soft: #c3aeaa;
+  --border: #3a2c30;
+  --accent: #d98c86;
+  --accent-text: #201416;
+  --line: #3a2c30;
+  --shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.8);
+}
