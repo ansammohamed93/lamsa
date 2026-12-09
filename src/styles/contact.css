@@ -163,3 +163,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+.side-address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.side-city {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
