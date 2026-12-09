@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Lamsa beauty atelier, Alexandria. Demo site.",
+  "description": "Lamsa beauty atelier, Alexandria.",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/copy-404.mjs",

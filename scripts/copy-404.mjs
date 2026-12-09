@@ -1,12 +1,11 @@
-import { copyFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, mkdirSync } from "node:fs";
 
-const dist = join(process.cwd(), "docs");
-const from = join(dist, "index.html");
-const to = join(dist, "404.html");
+const routes = ["services", "looks", "team", "reviews", "contact"];
 
-if (!existsSync(from)) {
-  console.error("docs/index.html is missing, build first");
-  process.exit(1);
+for (const route of routes) {
+  mkdirSync(`docs/${route}`, { recursive: true });
+  copyFileSync("docs/index.html", `docs/${route}/index.html`);
 }
-copyFileSync(from, to);
+
+copyFileSync("docs/index.html", "docs/404.html");
+console.log(`docs/404.html plus ${routes.length} route entries written`);

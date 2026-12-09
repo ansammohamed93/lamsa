@@ -5,6 +5,7 @@ import { site } from "../content/site.js";
 import { teamSlugs } from "../content/slugs.js";
 import { teamPhotos } from "../content/images.js";
 import Reveal from "../components/Reveal.jsx";
+import LineBuilder from "../components/LineBuilder.jsx";
 import "../styles/home.css";
 
 export default function Home() {
@@ -19,64 +20,16 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="hero-badge">{hero.badge}</p>
             <h1 className="hero-title">
               {hero.title}
               <span className="hero-accent">{hero.titleAccent}</span>
             </h1>
             <p className="hero-text">{hero.text}</p>
-            <div className="hero-actions">
-              <Link to="/contact" className="btn">
-                {hero.primaryCta}
-              </Link>
-              <a
-                href={`https://wa.me/${site.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ghost"
-              >
-                {hero.secondaryCta}
-              </a>
-            </div>
-            <dl className="hero-stats">
-              {hero.stats.map((s) => (
-                <div key={s.label}>
-                  <dt>{s.value}</dt>
-                  <dd>{s.label}</dd>
-                </div>
-              ))}
-            </dl>
+            <Link to="/contact" className="btn">
+              {hero.primaryCta}
+            </Link>
           </div>
-
-          <div className="hero-visual">
-            <div className="hero-card">
-              <p className="hero-card-title">{hero.cardTitle}</p>
-              <p className="hero-card-text">{hero.cardText}</p>
-              <div className="hero-slots">
-                <span />
-                <span />
-                <span className="is-free" />
-              </div>
-              <Link to="/looks" className="hero-card-link">
-                {t.looks.title}
-              </Link>
-            </div>
-            <div className="hero-palette">
-              {t.looks.looks.slice(0, 3).map((look) => (
-                <div key={look.id} className="palette-row">
-                  <span className="palette-name">{look.name}</span>
-                  <span className="palette-dots">
-                    {look.palette.map((c) => (
-                      <i key={c} style={{ background: c }} />
-                    ))}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <p className="hero-seal" aria-hidden="true">
-              {hero.sealText}
-            </p>
-          </div>
+          <LineBuilder />
         </div>
       </section>
 

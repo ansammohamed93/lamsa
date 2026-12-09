@@ -16,6 +16,9 @@ export const common = {
   "themeToDark": "الوضع الليلي",
   "themeToLight": "الوضع النهاري",
   "menu": "القائمة",
+  "brand": "لمسة",
+  "suffix": "أتيليه تجميل",
+  "mail": "إيميل",
   "currency": "ج.م",
   "minute": "دقيقة"
 }
@@ -587,6 +590,15 @@ export const contact = {
   "mapLabel": "خريطة موقع الأتيليه",
   "whatsappTitle": "واتساب",
   "whatsappText": "أسرع طريقة للتواصل مع الاستقبال"
+}
+
+export const line = {
+  "hint": "دوسي على اللي يناسبك، والسطر بيتكوّن لوحده.",
+  "subject": "عايزة أحجز السطر ده في لمسة:",
+  "minutes": "المدة",
+  "total": "الإجمالي",
+  "cta": "ابعتيه على واتساب",
+  "empty": "لسه مفيش حاجة مختارة"
 }
 
 export const footer = {

@@ -16,6 +16,9 @@ export const common = {
   "themeToDark": "Dark mode",
   "themeToLight": "Light mode",
   "menu": "Menu",
+  "brand": "Lamsa",
+  "suffix": "Beauty Atelier",
+  "mail": "Email",
   "currency": "EGP",
   "minute": "minutes"
 }
@@ -587,6 +590,15 @@ export const contact = {
   "mapLabel": "Map of the atelier",
   "whatsappTitle": "WhatsApp",
   "whatsappText": "The fastest way to reach the front desk"
+}
+
+export const line = {
+  "hint": "Tap what fits and the line builds itself.",
+  "subject": "I would like to book this line at Lamsa:",
+  "minutes": "Time",
+  "total": "Total",
+  "cta": "Send it on WhatsApp",
+  "empty": "Nothing picked yet"
 }
 
 export const footer = {

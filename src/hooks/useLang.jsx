@@ -6,17 +6,21 @@ const LangContext = createContext(null);
 const STORE_KEY = "lamsa:lang";
 
 export function LangProvider({ children }) {
+  const [pageTitle, setPageTitle] = useState(null);
   const [lang, setLang] = useState(() => {
     if (typeof window === "undefined") return "ar";
     return window.localStorage.getItem(STORE_KEY) || "ar";
   });
-  const [pageTitle, setPageTitle] = useState(null);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = pageTitle || (lang === "ar" ? ar : en).meta.title;
     window.localStorage.setItem(STORE_KEY, lang);
+  }, [lang]);
+
+  useEffect(() => {
+    const base = (lang === "ar" ? ar : en).meta.title;
+    document.title = pageTitle ? `${pageTitle} | ${base}` : base;
   }, [lang, pageTitle]);
 
   const value = useMemo(
@@ -24,11 +28,10 @@ export function LangProvider({ children }) {
       lang,
       isAr: lang === "ar",
       t: lang === "ar" ? ar : en,
-      pageTitle,
       setPageTitle,
       toggle: () => setLang((l) => (l === "ar" ? "en" : "ar")),
     }),
-    [lang, pageTitle]
+    [lang]
   );
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;

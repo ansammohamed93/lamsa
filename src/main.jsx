@@ -4,8 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import { LangProvider } from "./hooks/useLang.jsx";
 import { ThemeProvider } from "./hooks/useTheme.jsx";
-import "./styles/variables.css";
-import "./styles/base.css";
+import "./styles/site.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

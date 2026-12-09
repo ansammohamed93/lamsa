@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
-import WhatsAppFloat from "./components/WhatsAppFloat.jsx";
 import { useLang } from "./hooks/useLang.jsx";
 import Home from "./pages/Home.jsx";
 import Services from "./pages/Services.jsx";
@@ -40,7 +39,7 @@ export default function App() {
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
-      <WhatsAppFloat />
+      
     </>
   );
 }
