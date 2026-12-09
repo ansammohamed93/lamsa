@@ -26,17 +26,19 @@ export default function Studio() {
           <p className="atelier-place">{site.address[lang]}</p>
         </div>
 
-        <dl className="atelier-numbers">
+        <section className="atelier-figures">
+          <h2>{page.statsTitle}</h2>
+          <dl className="atelier-numbers">
           {page.stats.map((stat) => (
             <div key={stat.label}>
               <dt>{stat.value}</dt>
               <dd>{stat.label}</dd>
             </div>
           ))}
-        </dl>
+          </dl>
+        </section>
 
         <section className="atelier-notes">
-          <h2>{page.statsTitle}</h2>
           <ol>
             {page.features.map((feature, index) => (
               <Reveal as="li" key={feature.title} delay={index * 70}>

@@ -50,6 +50,16 @@
   color: var(--accent);
 }
 
+.atelier-figures {
+  padding-block: clamp(1.6rem, 3.4vw, 2.4rem) 0;
+}
+
+.atelier-figures h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  margin-bottom: clamp(1rem, 2.4vw, 1.4rem);
+}
+
 .atelier-numbers {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
