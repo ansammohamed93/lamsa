@@ -1,174 +1,93 @@
-import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
+import Reveal from "../components/Reveal.jsx";
 import "../styles/looks.css";
 
 const money = (n) => new Intl.NumberFormat("en-US").format(n);
 
 export default function Looks() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const page = t.looks;
-  const [lookId, setLookId] = useState(page.looks[0].id);
-  const [picked, setPicked] = useState(() => new Set(page.looks[0].services));
   usePageTitle(t.nav.looks);
 
-  const look = page.looks.find((l) => l.id === lookId);
-  const isCustom = useMemo(() => {
-    const preset = [...look.services].sort().join();
-    const current = [...picked].sort().join();
-    return preset !== current;
-  }, [look, picked]);
-
-  const chosen = page.services.filter((s) => picked.has(s.id));
-  const total = chosen.reduce((sum, s) => sum + s.price, 0);
-  const minutes = chosen.reduce((sum, s) => sum + s.minutes, 0);
-
   const duration = (mins) => {
-    if (mins < 60) return `${mins} ${page.minuteShort}`;
-    const h = Math.floor(mins / 60);
-    const m = mins % 60;
-    return m ? `${h} ${page.hourShort} ${m} ${page.minuteShort}` : `${h} ${page.hourShort}`;
+    const hours = Math.floor(mins / 60);
+    const rest = mins % 60;
+    if (!hours) return `${mins} ${page.minuteShort}`;
+    return rest ? `${hours} ${page.hourShort} ${rest} ${page.minuteShort}` : `${hours} ${page.hourShort}`;
   };
 
-  const pickLook = (id) => {
-    const next = page.looks.find((l) => l.id === id);
-    setLookId(id);
-    setPicked(new Set(next.services));
-  };
-
-  const toggle = (id) => {
-    setPicked((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
+  const bands = page.looks.map((look, index) => {
+    const services = page.services.filter((service) => look.services.includes(service.id));
+    const minutes = services.reduce((sum, service) => sum + service.minutes, 0);
+    const total = services.reduce((sum, service) => sum + service.price, 0);
+    return { ...look, index, services, minutes, total };
+  });
 
   return (
-    <main id="main" className="page">
+    <main id="main" className="looks">
       <div className="wrap">
-        <header className="page-head">
+        <header className="looks-head">
           <p className="eyebrow">{page.eyebrow}</p>
           <h1>{page.title}</h1>
-          <p className="page-lead">{page.subtitle}</p>
+          <p className="looks-lead">{page.subtitle}</p>
         </header>
 
-        <section className="look-picker">
-          <p className="builder-label">{page.lookLabel}</p>
-          <div className="look-cards">
-            {page.looks.map((l) => (
-              <button
-                key={l.id}
-                className={`look-card ${l.id === lookId ? "is-on" : ""}`}
-                onClick={() => pickLook(l.id)}
-                aria-pressed={l.id === lookId}
-              >
-                <span className="look-swatches">
-                  {l.palette.map((c) => (
-                    <i key={c} style={{ background: c }} />
-                  ))}
-                </span>
-                <span className="look-name">{l.name}</span>
-                <span className="look-tagline">{l.tagline}</span>
-              </button>
-            ))}
-          </div>
-          <p className="look-caption">{look.caption}</p>
-        </section>
-
-        <section className="builder">
-          <div className="builder-services">
-            <div className="builder-head">
-              <h2>{page.servicesTitle}</h2>
-              {isCustom && <span className="builder-badge">{page.customBadge}</span>}
-            </div>
-            {page.groups && (
-              <div className="builder-groups">
-                {Object.entries(page.groups).map(([key, label]) => {
-                  const rows = page.services.filter((s) => s.group === key);
-                  if (!rows.length) return null;
-                  return (
-                    <div key={key} className="builder-group">
-                      <p className="builder-group-label">{label}</p>
-                      <ul>
-                        {rows.map((s) => (
-                          <li key={s.id}>
-                            <label className={`svc ${picked.has(s.id) ? "is-picked" : ""}`}>
-                              <input
-                                type="checkbox"
-                                checked={picked.has(s.id)}
-                                onChange={() => toggle(s.id)}
-                              />
-                              <span className="svc-name">{s.name}</span>
-                              <span className="svc-meta">
-                                {s.minutes} {page.minuteShort}
-                                <b>
-                                  {s.price} {t.common.currency}
-                                </b>
-                              </span>
-                            </label>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
+        {bands.map((band) => (
+          <Reveal as="article" key={band.id} className="look-band">
+            <div className="look-band__side">
+              <p className="look-band__no" aria-hidden="true">
+                {String(band.index + 1).padStart(2, "0")}
+              </p>
+              <h2>{band.name}</h2>
+              <p className="look-band__tagline">{band.tagline}</p>
+              <p className="look-band__caption">{band.caption}</p>
+              <div className="look-band__palette" aria-hidden="true">
+                {band.palette.map((color) => (
+                  <i key={color} style={{ background: color }} />
+                ))}
               </div>
-            )}
-            <p className="builder-hint">{page.hint}</p>
-          </div>
+            </div>
 
-          <aside className="builder-summary">
-            <h2>{page.summaryTitle}</h2>
-            {chosen.length === 0 ? (
-              <>
-                <p className="summary-empty">{page.empty}</p>
-                <p className="summary-hint">{page.emptyHint}</p>
-              </>
-            ) : (
-              <ul className="summary-list">
-                {chosen.map((s) => (
-                  <li key={s.id}>
-                    <span>{s.name}</span>
-                    <span>
-                      {s.price} {t.common.currency}
+            <div className="look-band__body">
+              <ul className="look-rows">
+                {band.services.map((service) => (
+                  <li key={service.id}>
+                    <span className="look-row__name">{service.name}</span>
+                    <span className="look-row__leader" aria-hidden="true" />
+                    <span className="look-row__price">
+                      {service.price} {t.common.currency}
                     </span>
                   </li>
                 ))}
               </ul>
-            )}
-            <dl className="summary-facts">
-              <div>
-                <dt>{page.countLabel}</dt>
-                <dd>{chosen.length}</dd>
+              <div className="look-band__foot">
+                <dl className="look-band__facts">
+                  <div>
+                    <dt>{page.durationLabel}</dt>
+                    <dd>{duration(band.minutes)}</dd>
+                  </div>
+                  <div>
+                    <dt>{page.totalLabel}</dt>
+                    <dd>
+                      {money(band.total)} {t.common.currency}
+                    </dd>
+                  </div>
+                </dl>
+                <Link
+                  to="/contact"
+                  className="look-band__cta"
+                  state={{ look: band.name, services: band.services.map((service) => service.name), total: band.total, minutes: band.minutes }}
+                >
+                  {page.cta}
+                </Link>
               </div>
-              <div>
-                <dt>{page.durationLabel}</dt>
-                <dd>{duration(minutes)}</dd>
-              </div>
-              <div className="summary-total">
-                <dt>{page.totalLabel}</dt>
-                <dd>
-                  {money(total)} {t.common.currency}
-                </dd>
-              </div>
-            </dl>
-            <Link
-              to="/contact"
-              state={{ look: look.name, services: chosen.map((s) => s.name), total, minutes }}
-              className={`btn summary-cta ${chosen.length ? "" : "is-off"}`}
-              aria-disabled={chosen.length === 0}
-              onClick={(e) => {
-                if (!chosen.length) e.preventDefault();
-              }}
-            >
-              {chosen.length ? page.cta : page.ctaDisabled}
-            </Link>
-            <p className="summary-note">{page.note}</p>
-          </aside>
-        </section>
+            </div>
+          </Reveal>
+        ))}
+
+        <p className="looks-note">{page.note}</p>
       </div>
     </main>
   );
