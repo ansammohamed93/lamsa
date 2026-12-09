@@ -5,7 +5,7 @@ export default function Footer() {
   const { t } = useLang();
   return (
     <footer className="footer">
-      <div className="container footer__inner">
+      <div className="wrap footer__inner">
         <div className="footer__brand">
           <p className="footer__name">{t.common.brand}</p>
           <p className="footer__suffix">{t.common.suffix}</p>
@@ -16,7 +16,7 @@ export default function Footer() {
           <Contacts tone="onink" />
         </div>
       </div>
-      <div className="container footer__bottom">
+      <div className="wrap footer__bottom">
         <span>
           © {new Date().getFullYear()} {t.common.brand}. {t.footer.rights}
         </span>
