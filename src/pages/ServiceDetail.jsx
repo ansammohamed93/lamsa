@@ -2,44 +2,50 @@ import { Link, useParams } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { site } from "../content/site.js";
-import "../styles/pages.css";
+import Reveal from "../components/Reveal.jsx";
+import "../styles/ledger.css";
 
 const slugify = (name) => name.trim().replace(/\s+/g, "-");
 
 export default function ServiceDetail() {
   const { t, lang } = useLang();
   const { slug } = useParams();
-  const item = t.services.items.find((s) => slugify(s.name) === slug);
+  const item = t.services.items.find((entry) => slugify(entry.name) === slug);
   usePageTitle(item ? `${item.name} | ${site.name[lang]}` : t.nav.services);
 
   if (!item) {
     return (
-      <main id="main" className="page wrap">
-        <p className="page-lead">{t.looks.empty}</p>
-        <Link to="/services" className="link-more">
-          {t.nav.services}
-        </Link>
+      <main id="main" className="ledger">
+        <div className="wrap">
+          <p className="ledger-lead">{t.looks.empty}</p>
+          <Link to="/services" className="ledger-wa">
+            {t.nav.services}
+          </Link>
+        </div>
       </main>
     );
   }
 
-  const group = t.services.groups.find((g) => g.id === item.group);
-  const others = t.services.items.filter((s) => s.group === item.group && s.name !== item.name).slice(0, 4);
+  const group = t.services.groups.find((entry) => entry.id === item.group);
+  const siblings = t.services.items.filter((entry) => entry.group === item.group && entry.name !== item.name);
 
   return (
-    <main id="main" className="page">
+    <main id="main" className="ledger">
       <div className="wrap">
-        <nav className="crumbs">
+        <nav className="ledger-crumbs">
           <Link to="/services">{t.nav.services}</Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <span>{group ? group.label : item.group}</span>
         </nav>
 
-        <header className="detail-head">
+        <header className="ticket-head">
           <p className="eyebrow">{group ? group.label : item.group}</p>
           <h1>{item.name}</h1>
-          <p className="page-lead">{item.note}</p>
-          <dl className="detail-facts">
+          <p className="ledger-lead">{item.note}</p>
+        </header>
+
+        <div className="ticket">
+          <dl className="ticket-facts">
             <div>
               <dt>{t.looks.totalLabel}</dt>
               <dd>
@@ -53,39 +59,45 @@ export default function ServiceDetail() {
               </dd>
             </div>
           </dl>
-          <div className="hero-actions">
+          <div className="ticket-actions">
             <Link to="/contact" className="btn">
               {t.common.book}
             </Link>
             <a
-              href={`https://wa.me/${site.whatsapp}`}
+              className="ledger-wa"
+              href={"https://wa.me/" + site.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-ghost"
             >
               {t.common.whatsapp}
             </a>
           </div>
-        </header>
+        </div>
 
-        <section className="detail-more">
-          <h2>{t.looks.servicesTitle}</h2>
-          <ul className="price-list">
-            {others.map((s) => (
-              <li key={s.name} className="price-row">
-                <Link to={`/services/${slugify(s.name)}`}>
-                  <span className="price-name">{s.name}</span>
-                  <span className="price-meta">
-                    <b>{s.price}</b> {t.common.currency}
-                    <i>
-                      {s.minutes} {t.common.minute}
-                    </i>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {siblings.length > 0 && (
+          <Reveal as="section" className="ledger-group ledger-group--tight">
+            <div className="ledger-group__rail">
+              <h2>{t.looks.servicesTitle}</h2>
+            </div>
+            <ul className="ledger-rows">
+              {siblings.map((entry) => (
+                <li key={entry.name}>
+                  <Link to={"/services/" + slugify(entry.name)} className="ledger-row">
+                    <span className="ledger-row__name">{entry.name}</span>
+                    <span className="ledger-row__leader" aria-hidden="true" />
+                    <span className="ledger-row__price">
+                      {entry.price} {t.common.currency}
+                    </span>
+                    <span className="ledger-row__note">{entry.note}</span>
+                    <span className="ledger-row__min">
+                      {entry.minutes} {t.common.minute}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
       </div>
     </main>
   );

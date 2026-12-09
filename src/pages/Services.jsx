@@ -1,60 +1,83 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
+import { site } from "../content/site.js";
 import Reveal from "../components/Reveal.jsx";
-import "../styles/pages.css";
+import "../styles/ledger.css";
 
 const slugify = (name) => name.trim().replace(/\s+/g, "-");
 
 export default function Services() {
   const { t } = useLang();
   const page = t.services;
-  const [group, setGroup] = useState("all");
   usePageTitle(`${t.nav.services} | ${t.meta.title.split("|")[0].trim()}`);
 
-  const items = page.items.filter((item) => group === "all" || item.group === group);
-  const tabs = [{ id: "all", label: page.allLabel }].concat(page.groups.map((g) => ({ id: g.id, label: g.label })));
+  const groups = page.groups.map((group) => ({
+    ...group,
+    items: page.items.filter((item) => item.group === group.id),
+  }));
 
   return (
-    <main id="main" className="page">
+    <main id="main" className="ledger">
       <div className="wrap">
-        <header className="page-head">
-          <p className="eyebrow">{page.eyebrow}</p>
-          <h1>{page.title}</h1>
-          <p className="page-lead">{page.subtitle}</p>
+        <header className="ledger-head">
+          <div>
+            <p className="eyebrow">{page.eyebrow}</p>
+            <h1>{page.title}</h1>
+          </div>
+          <div className="ledger-head__side">
+            <p className="ledger-lead">{page.subtitle}</p>
+            <nav className="ledger-index" aria-label={page.eyebrow}>
+              {groups.map((group) => (
+                <a key={group.id} href={"#" + group.id}>
+                  {group.label}
+                </a>
+              ))}
+            </nav>
+          </div>
         </header>
 
-        <div className="filter-row">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              className={`chip ${group === tab.id ? "is-on" : ""}`}
-              onClick={() => setGroup(tab.id)}
+        {groups.map((group) => (
+          <Reveal key={group.id} as="section" id={group.id} className="ledger-group">
+            <div className="ledger-group__rail">
+              <h2>{group.label}</h2>
+            </div>
+            <ul className="ledger-rows">
+              {group.items.map((item) => (
+                <li key={item.name}>
+                  <Link to={"/services/" + slugify(item.name)} className="ledger-row">
+                    <span className="ledger-row__name">{item.name}</span>
+                    <span className="ledger-row__leader" aria-hidden="true" />
+                    <span className="ledger-row__price">
+                      {item.price} {t.common.currency}
+                    </span>
+                    <span className="ledger-row__note">{item.note}</span>
+                    <span className="ledger-row__min">
+                      {item.minutes} {t.common.minute}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
+
+        <footer className="ledger-foot">
+          <p>{page.priceNote}</p>
+          <div className="ledger-foot__actions">
+            <Link to="/contact" className="btn">
+              {t.common.book}
+            </Link>
+            <a
+              className="ledger-wa"
+              href={"https://wa.me/" + site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <ul className="price-list">
-          {items.map((item, i) => (
-            <Reveal as="li" key={item.name} delay={Math.min(i, 6) * 40} className="price-row">
-              <Link to={`/services/${slugify(item.name)}`}>
-                <span className="price-name">{item.name}</span>
-                <span className="price-note">{item.note}</span>
-                <span className="price-meta">
-                  <b>{item.price}</b> {t.common.currency}
-                  <i>
-                    {item.minutes} {t.common.minute}
-                  </i>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-
-        <p className="price-foot">{page.priceNote}</p>
+              {t.common.whatsapp}
+            </a>
+          </div>
+        </footer>
       </div>
     </main>
   );
