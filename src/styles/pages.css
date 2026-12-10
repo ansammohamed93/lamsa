@@ -206,3 +206,160 @@
     max-width: 220px;
   }
 }
+
+/* Studio (الأتيليه) */
+
+.atelier-statement {
+  background: var(--accent);
+  color: var(--accent-text);
+  padding-block: clamp(2.6rem, 6vw, 4.4rem);
+}
+
+.atelier-statement .eyebrow {
+  color: color-mix(in srgb, var(--accent-text) 70%, transparent);
+  margin-bottom: 1rem;
+}
+
+.atelier-statement blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.2vw, 2.35rem);
+  line-height: 1.45;
+  max-width: 26ch;
+}
+
+.atelier-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.4rem, 4vw, 3.4rem);
+  align-items: start;
+  padding-block: clamp(2.4rem, 5vw, 3.8rem) clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.atelier-story h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  line-height: 1.28;
+}
+
+.atelier-story p {
+  color: var(--text-soft);
+  font-size: 0.98rem;
+  line-height: 1.9;
+  max-width: 34rem;
+}
+
+.atelier-place {
+  margin-block-start: 1.1rem;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 1px solid var(--accent);
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.atelier-figures {
+  padding-block: clamp(1.8rem, 4vw, 2.8rem);
+  border-block-start: 1px solid var(--border);
+}
+
+.atelier-figures h2 {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-block-end: 1.1rem;
+}
+
+.atelier-numbers {
+  margin: 0;
+  display: grid;
+}
+
+.atelier-numbers > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding-block: 0.95rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.atelier-numbers > div:last-child {
+  border-block-end: 1px solid var(--border);
+}
+
+.atelier-numbers dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  line-height: 1;
+  min-width: 4.4rem;
+}
+
+.atelier-numbers dd {
+  margin: 0;
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+.atelier-numbers dd::before {
+  content: "";
+  order: -1;
+  flex: 1;
+  border-block-end: 1px dotted var(--border);
+  transform: translateY(-0.3em);
+}
+
+.atelier-notes {
+  padding-block: clamp(1.6rem, 3.5vw, 2.6rem);
+  border-block-start: 1px solid var(--border);
+}
+
+.atelier-notes ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 2rem) clamp(1.6rem, 4vw, 3rem);
+}
+
+.atelier-notes li {
+  display: grid;
+  gap: 0.45rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border);
+}
+
+.atelier-notes__no {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.atelier-notes h3 {
+  font-size: 1.05rem;
+}
+
+.atelier-notes p {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.atelier-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding-block: clamp(1.6rem, 3.5vw, 2.4rem) clamp(2.6rem, 5vw, 4rem);
+}
+
+@media (max-width: 900px) {
+  .atelier-story {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .atelier-notes ol {
+    grid-template-columns: 1fr;
+  }
+}
