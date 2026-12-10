@@ -45,7 +45,7 @@ export default function Services() {
             <ul className="ledger-rows">
               {group.items.map((item) => (
                 <li key={item.name}>
-                  <Link to={"/services/" + slugify(item.name)} className="ledger-row">
+                  <Link to={"/services/" + (item.id || slugify(item.name))} className="ledger-row">
                     <span className="ledger-row__name">{item.name}</span>
                     <span className="ledger-row__leader" aria-hidden="true" />
                     <span className="ledger-row__price">

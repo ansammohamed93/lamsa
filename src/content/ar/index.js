@@ -100,6 +100,7 @@ export const services = {
   ],
   "items": [
     {
+      "id": "cut-and-blow",
       "group": "hair",
       "name": "قص وتصفيف",
       "price": 450,
@@ -107,6 +108,7 @@ export const services = {
       "note": "بعد استشارة شكل الوش وطبيعة الشعر"
     },
     {
+      "id": "blow-dry",
       "group": "hair",
       "name": "سشوار وتصفيف",
       "price": 500,
@@ -114,6 +116,7 @@ export const services = {
       "note": "ناعم، ويفي، أو كيرلي"
     },
     {
+      "id": "full-colour",
       "group": "hair",
       "name": "صبغة كاملة",
       "price": 1600,
@@ -121,6 +124,7 @@ export const services = {
       "note": "صبغة واحدة بلون كامل"
     },
     {
+      "id": "balayage",
       "group": "hair",
       "name": "بالياج وإضاءة",
       "price": 2400,
@@ -128,6 +132,7 @@ export const services = {
       "note": "درجات متعددة وتفتيح تدريجي"
     },
     {
+      "id": "keratin",
       "group": "hair",
       "name": "كيراتين وبروتين",
       "price": 3200,
@@ -135,6 +140,7 @@ export const services = {
       "note": "علاج فرد وتنعيم يدوم 3 شهور"
     },
     {
+      "id": "day-makeup",
       "group": "makeup",
       "name": "مكياج نهار",
       "price": 900,
@@ -142,6 +148,7 @@ export const services = {
       "note": "خفيف ومناسب للشغل والمناسبات"
     },
     {
+      "id": "evening-makeup",
       "group": "makeup",
       "name": "مكياج سهرة",
       "price": 1200,
@@ -149,6 +156,7 @@ export const services = {
       "note": "مع رموش وتركيب كامل"
     },
     {
+      "id": "bridal-makeup",
       "group": "makeup",
       "name": "مكياج عروس",
       "price": 2800,
@@ -156,6 +164,7 @@ export const services = {
       "note": "شامل تجربة قبل اليوم وتركيب رموش"
     },
     {
+      "id": "lashes",
       "group": "makeup",
       "name": "تركيب رموش",
       "price": 400,
@@ -163,6 +172,7 @@ export const services = {
       "note": "شرائح أو شعرة بشعرة"
     },
     {
+      "id": "manicure",
       "group": "nails",
       "name": "مانيكير",
       "price": 350,
@@ -170,6 +180,7 @@ export const services = {
       "note": "تنظيف وتشكيل وطلاء عادي"
     },
     {
+      "id": "gel-pedicure",
       "group": "nails",
       "name": "جل وباديكير",
       "price": 550,
@@ -177,6 +188,7 @@ export const services = {
       "note": "جل يدوم 3 أسابيع"
     },
     {
+      "id": "facial",
       "group": "nails",
       "name": "تنظيف بشرة",
       "price": 900,
@@ -184,6 +196,7 @@ export const services = {
       "note": "تنظيف عميق وترطيب حسب نوع البشرة"
     },
     {
+      "id": "brows",
       "group": "nails",
       "name": "تشكيل حواجب",
       "price": 250,

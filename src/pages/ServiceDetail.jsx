@@ -10,7 +10,7 @@ const slugify = (name) => name.trim().replace(/\s+/g, "-");
 export default function ServiceDetail() {
   const { t, lang } = useLang();
   const { slug } = useParams();
-  const item = t.services.items.find((entry) => slugify(entry.name) === slug);
+  const item = t.services.items.find((entry) => (entry.id || slugify(entry.name)) === slug);
   usePageTitle(item ? `${item.name} | ${site.name[lang]}` : t.nav.services);
 
   if (!item) {
@@ -82,7 +82,7 @@ export default function ServiceDetail() {
             <ul className="ledger-rows">
               {siblings.map((entry) => (
                 <li key={entry.name}>
-                  <Link to={"/services/" + slugify(entry.name)} className="ledger-row">
+                  <Link to={"/services/" + (entry.id || slugify(entry.name))} className="ledger-row">
                     <span className="ledger-row__name">{entry.name}</span>
                     <span className="ledger-row__leader" aria-hidden="true" />
                     <span className="ledger-row__price">

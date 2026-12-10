@@ -100,6 +100,7 @@ export const services = {
   ],
   "items": [
     {
+      "id": "cut-and-blow",
       "group": "hair",
       "name": "Cut and style",
       "price": 450,
@@ -107,6 +108,7 @@ export const services = {
       "note": "After a consultation on face shape and hair type"
     },
     {
+      "id": "blow-dry",
       "group": "hair",
       "name": "Blow-dry and style",
       "price": 500,
@@ -114,6 +116,7 @@ export const services = {
       "note": "Sleek, waves or curls"
     },
     {
+      "id": "full-colour",
       "group": "hair",
       "name": "Full colour",
       "price": 1600,
@@ -121,6 +124,7 @@ export const services = {
       "note": "One all-over shade"
     },
     {
+      "id": "balayage",
       "group": "hair",
       "name": "Balayage and lights",
       "price": 2400,
@@ -128,6 +132,7 @@ export const services = {
       "note": "Multiple tones, gradual lift"
     },
     {
+      "id": "keratin",
       "group": "hair",
       "name": "Keratin and protein",
       "price": 3200,
@@ -135,6 +140,7 @@ export const services = {
       "note": "Smoothing treatment, lasts 3 months"
     },
     {
+      "id": "day-makeup",
       "group": "makeup",
       "name": "Day makeup",
       "price": 900,
@@ -142,6 +148,7 @@ export const services = {
       "note": "Light, for work and daytime events"
     },
     {
+      "id": "evening-makeup",
       "group": "makeup",
       "name": "Evening makeup",
       "price": 1200,
@@ -149,6 +156,7 @@ export const services = {
       "note": "With lashes and full finish"
     },
     {
+      "id": "bridal-makeup",
       "group": "makeup",
       "name": "Bridal makeup",
       "price": 2800,
@@ -156,6 +164,7 @@ export const services = {
       "note": "Includes a trial before the day"
     },
     {
+      "id": "lashes",
       "group": "makeup",
       "name": "Lash application",
       "price": 400,
@@ -163,6 +172,7 @@ export const services = {
       "note": "Strip or individual"
     },
     {
+      "id": "manicure",
       "group": "nails",
       "name": "Manicure",
       "price": 350,
@@ -170,6 +180,7 @@ export const services = {
       "note": "Shaping, cuticle care and polish"
     },
     {
+      "id": "gel-pedicure",
       "group": "nails",
       "name": "Gel and pedicure",
       "price": 550,
@@ -177,6 +188,7 @@ export const services = {
       "note": "Gel that lasts three weeks"
     },
     {
+      "id": "facial",
       "group": "nails",
       "name": "Facial",
       "price": 900,
@@ -184,6 +196,7 @@ export const services = {
       "note": "Deep clean and hydration for your skin type"
     },
     {
+      "id": "brows",
       "group": "nails",
       "name": "Brow shaping",
       "price": 250,
