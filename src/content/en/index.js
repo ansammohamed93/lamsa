@@ -607,5 +607,5 @@ export const footer = {
   "contactTitle": "Contact",
   "hoursTitle": "Opening hours",
   "rights": "All rights reserved",
-  "credit": "Designed and developed by {name}"
+  "credit": "تصميم وتطوير: {name}"
 }
