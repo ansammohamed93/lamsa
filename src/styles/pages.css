@@ -220,6 +220,16 @@
   margin-bottom: 1rem;
 }
 
+[data-theme=dark] .atelier-statement {
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  color: var(--text);
+  border-block-end: 1px solid var(--border);
+}
+
+[data-theme=dark] .atelier-statement .eyebrow {
+  color: var(--accent);
+}
+
 .atelier-statement blockquote {
   margin: 0;
   font-family: var(--font-display);
