@@ -5,7 +5,7 @@ import { site } from "../content/site.js";
 import { teamSlugs } from "../content/slugs.js";
 import { teamPhotos } from "../content/images.js";
 import Reveal from "../components/Reveal.jsx";
-import LineBuilder from "../components/LineBuilder.jsx";
+import Hero from "../components/Hero.jsx";
 import "../styles/home.css";
 
 export default function Home() {
@@ -17,21 +17,7 @@ export default function Home() {
 
   return (
     <main id="main">
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <h1 className="hero-title">
-              {hero.title}
-              <span className="hero-accent">{hero.titleAccent}</span>
-            </h1>
-            <p className="hero-text">{hero.text}</p>
-            <Link to="/contact" className="btn">
-              {hero.primaryCta}
-            </Link>
-          </div>
-          <LineBuilder />
-        </div>
-      </section>
+      <Hero />
 
       <section className="section services-strip">
         <div className="wrap">
