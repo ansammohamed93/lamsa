@@ -20,7 +20,7 @@ export default function Footer() {
         <span>
           © {new Date().getFullYear()} {t.common.brand}. {t.footer.rights}
         </span>
-        <span className="footer__credit">Designed and developed by Ansam Mohamed</span>
+        <span className="footer__credit">تصميم وتطوير: Ansam Mohamed</span>
       </div>
     </footer>
   );
