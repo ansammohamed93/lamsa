@@ -30,7 +30,6 @@ export const copy = {
     cta: "Book on WhatsApp",
     cta2: "Services and prices",
     shots: ["Hair", "Wash and dry", "Makeup"],
-    scroll: "Scroll",
     note: "Today, 10:00 to 21:00",
   },
 

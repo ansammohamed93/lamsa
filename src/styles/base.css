@@ -140,3 +140,10 @@ dl, dd { margin: 0; }
 
 /* الصور بتفتح بسلاسة لما تكون لسه بتحمّل */
 img { background: var(--bg-2); }
+
+/* الحروف العربية مش بتاخد تتبيع: المسافات بتفكّ وصلات الحروف. التتبيع للإنجليزي بس. */
+:lang(ar),
+:lang(ar) * {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}

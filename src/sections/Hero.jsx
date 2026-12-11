@@ -48,7 +48,6 @@ export default function Hero() {
       </div>
 
       <div className="hero__cue" aria-hidden="true">
-        <span>{h.scroll}</span>
         <i />
       </div>
     </ScrollStage>
