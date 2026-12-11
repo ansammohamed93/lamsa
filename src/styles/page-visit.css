@@ -15,10 +15,16 @@
 }
 .visitpage__block ul { display: grid; gap: 4px; }
 .visitpage__block li, .visitpage__block p { font-size: .95rem; }
-.visitpage__phone { font-size: 1.1rem; font-weight: 700; letter-spacing: .02em; }
+/* الرقم لاتيني، فمن غير ما نثبّته على بداية العمود بيلزق في الطرف التاني
+   ويبان كإنه مش تابع للعنوان. justify-self: start بيخليه تحت عنوانه بالظبط. */
+.visitpage__phone { font-size: 1.1rem; font-weight: 700; letter-spacing: .02em; justify-self: start; }
 .visitpage__phone:hover { color: var(--rose); }
 .visitpage__block .contacts { margin-block-start: 4px; }
 
 @media (max-width: 760px) {
   .visitpage__grid { grid-template-columns: 1fr; gap: 26px; }
 }
+
+/* الزر يخلص مع آخر سطر في الشريط بدل ما يقع لوحده في فراغ. */
+.page--visit .page__foot { margin-block-start: clamp(14px, 1.4vw, 20px); }
+.page.page--visit { padding-block-end: clamp(40px, 5vw, 72px); }
