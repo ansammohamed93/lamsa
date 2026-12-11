@@ -13,7 +13,7 @@
 
 .hero__copy { display: flex; flex-direction: column; gap: clamp(14px, 2.2vh, 26px); }
 .hero__kicker {
-  font-size: .78rem;
+  font-size: .95rem;
   letter-spacing: .22em;
   text-transform: uppercase;
   color: var(--muted);
@@ -38,7 +38,7 @@
 }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; animation: heroFade .9s .64s both var(--ease-out); }
 .hero__note {
-  font-size: .78rem;
+  font-size: .95rem;
   letter-spacing: .08em;
   color: var(--muted);
   animation: heroFade .9s .76s both var(--ease-out);
@@ -113,23 +113,23 @@
   z-index: 4;
   display: flex;
   justify-content: center;
-  gap: 16px;
+  gap: 18px;
 }
 .hero__rail-item {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: .66rem;
+  gap: 8px;
+  font-size: .84rem;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: #fff;
   text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
-  opacity: .34;
+  opacity: .8;
   transition: opacity .3s linear;
 }
-.hero__rail-item--0 { opacity: calc(1 - clamp(0, calc((var(--p, 0) - .26) * 6), 1) * .38); }
-.hero__rail-item--1 { opacity: calc(.62 + clamp(0, calc((var(--p, 0) - .28) * 6), 1) * .38 - clamp(0, calc((var(--p, 0) - .6) * 6), 1) * .38); }
-.hero__rail-item--2 { opacity: calc(.62 + clamp(0, calc((var(--p, 0) - .62) * 6), 1) * .38); }
+.hero__rail-item--0 { opacity: calc(1 - clamp(0, calc((var(--p, 0) - .26) * 6), 1) * .2); }
+.hero__rail-item--1 { opacity: calc(.8 + clamp(0, calc((var(--p, 0) - .28) * 6), 1) * .2 - clamp(0, calc((var(--p, 0) - .6) * 6), 1) * .2); }
+.hero__rail-item--2 { opacity: calc(.8 + clamp(0, calc((var(--p, 0) - .62) * 6), 1) * .2); }
 .hero__rail-num { font-variant-numeric: tabular-nums; color: #ff9dc0; }
 
 .hero__cue {
@@ -164,8 +164,8 @@
   .hero__line { max-width: 34ch; font-size: .98rem; }
   .hero__arch { height: 34vh; min-height: 0; max-height: none; border-radius: 180px 180px 16px 16px; }
   .hero__arch::before { border-radius: 200px 200px 12px 12px; }
-  .hero__rail { gap: 9px; inset-block-end: 12px; font-size: .56rem; }
-  .hero__rail-cap { display: none; }
+  .hero__rail { gap: 12px; inset-block-end: 14px; font-size: .68rem; flex-wrap: wrap; padding-inline: 14px; }
+  .hero__rail-cap { display: inline; }
   .hero__cue { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
