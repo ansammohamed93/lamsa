@@ -1,0 +1,23 @@
+.team__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2.6vw, 34px);
+}
+.team__card { display: grid; gap: 10px; }
+.team__frame { overflow: hidden; aspect-ratio: 3 / 4; border-radius: 2px; background: var(--bg-2); }
+.team__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.9) contrast(1.04);
+  transition: transform .9s var(--ease-out), filter .5s;
+}
+.team__card:hover .team__frame img { transform: scale(1.05); filter: saturate(1.05) contrast(1.02); }
+.team__name { font-size: 1.35rem; }
+.team__role { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .team__grid { grid-template-columns: 1fr; gap: 26px; }
+  .team__card { grid-template-columns: 96px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 16px; }
+  .team__frame { grid-row: span 2; aspect-ratio: 1; }
+}

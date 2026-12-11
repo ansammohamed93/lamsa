@@ -1,167 +1,45 @@
-/* الإطلالات: كل مناسبة شريط كامل، خدماتها وسعرها في نفس المكان. */
-.looks {
-  padding-block: clamp(2rem, 4.5vw, 3.6rem) clamp(3rem, 6vw, 5rem);
-}
-
-.looks-head {
-  max-width: 42rem;
-  margin-bottom: clamp(1.6rem, 3.4vw, 2.6rem);
-}
-
-.looks-head h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  line-height: 1.14;
-}
-
-.looks-lead {
-  margin-top: 0.9rem;
-  font-size: 0.95rem;
-  line-height: 1.9;
-  color: var(--text-soft);
-}
-
-.look-band {
+.looks__grid {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: clamp(1.2rem, 3.4vw, 3rem);
-  padding-block: clamp(1.5rem, 3.2vw, 2.4rem);
-  border-top: 1px solid var(--border);
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(10px, 1.6vw, 22px);
+  align-items: start;
 }
-
-.look-band__no {
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  letter-spacing: 0.18em;
-  color: var(--accent);
+.looks__cell { position: relative; }
+.looks__cell--1 { grid-column: span 5; }
+.looks__cell--2 { grid-column: span 4; margin-block-start: 9vh; }
+.looks__cell--3 { grid-column: span 3; }
+.looks__cell--4 { grid-column: span 4; }
+.looks__cell--5 { grid-column: span 4; margin-block-start: 7vh; }
+.looks__cell--6 { grid-column: span 4; }
+.looks__frame {
+  overflow: hidden;
+  border-radius: 2px;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-2);
 }
-
-.look-band h2 {
-  margin-top: 0.4rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
-  line-height: 1.2;
+.looks__frame img {
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 1s var(--ease-out), filter .6s;
 }
-
-.look-band__tagline {
-  margin-top: 0.35rem;
-  font-size: 0.9rem;
-  color: var(--accent);
-}
-
-.look-band__caption {
-  margin-top: 0.8rem;
-  font-size: 0.9rem;
-  line-height: 1.85;
-  color: var(--text-soft);
-  max-width: 24rem;
-}
-
-.look-band__palette {
-  display: flex;
-  gap: 0.35rem;
-  margin-top: 1rem;
-}
-
-.look-band__palette i {
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-}
-
-.look-rows {
-  display: grid;
-}
-
-.look-rows li {
-  display: grid;
-  grid-template-columns: auto minmax(1rem, 1fr) auto;
-  column-gap: 0.7rem;
-  align-items: baseline;
-  padding-block: 0.6rem;
-}
-
-.look-rows li + li {
-  border-top: 1px solid var(--border);
-}
-
-.look-row__name {
-  font-size: 0.98rem;
-}
-
-.look-row__leader {
-  border-bottom: 1px dotted var(--border);
-  transform: translateY(-0.22em);
-}
-
-.look-row__price {
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  white-space: nowrap;
-}
-
-.look-band__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 0.9rem 2rem;
-  margin-top: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border);
-}
-
-.look-band__facts {
-  display: flex;
-  gap: clamp(1.4rem, 3vw, 2.4rem);
-  margin: 0;
-}
-
-.look-band__facts dt {
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
+.looks__cell:hover .looks__frame img { transform: scale(1.1); }
+.looks__cap {
+  display: block;
+  margin-block-start: 10px;
+  font-size: .68rem;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--text-soft);
-}
-
-.look-band__facts dd {
-  margin: 0.2rem 0 0;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-}
-
-.look-band__cta {
-  font-size: 0.9rem;
-  color: var(--accent);
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 1px;
-  transition: opacity 0.2s var(--ease);
-}
-
-.look-band__cta:hover {
-  opacity: 0.75;
-}
-
-.looks-note {
-  margin-top: clamp(1.2rem, 2.6vw, 1.8rem);
-  font-size: 0.82rem;
-  line-height: 1.85;
-  color: var(--text-soft);
-  max-width: 40rem;
+  color: var(--muted);
 }
 
 @media (max-width: 900px) {
-  .look-band {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .look-band__caption {
-    max-width: none;
-  }
-
-  .look-band__foot {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  .looks__grid { grid-template-columns: repeat(6, 1fr); }
+  .looks__cell--1 { grid-column: span 4; }
+  .looks__cell--2 { grid-column: span 2; margin-block-start: 6vh; }
+  .looks__cell--3 { grid-column: span 3; }
+  .looks__cell--4 { grid-column: span 3; }
+  .looks__cell--5 { grid-column: span 3; margin-block-start: 0; }
+  .looks__cell--6 { grid-column: span 3; }
 }

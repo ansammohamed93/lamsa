@@ -1,0 +1,24 @@
+.visitpage__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  padding-block: clamp(20px, 3vw, 40px);
+  border-block: 1px solid var(--line);
+}
+.visitpage__block { display: grid; gap: 10px; align-content: start; }
+.visitpage__block h2 {
+  font-family: var(--font-body);
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.visitpage__block ul { display: grid; gap: 4px; }
+.visitpage__block li, .visitpage__block p { font-size: .95rem; }
+.visitpage__phone { font-size: 1.1rem; font-weight: 700; letter-spacing: .02em; }
+.visitpage__phone:hover { color: var(--rose); }
+.visitpage__block .contacts { margin-block-start: 4px; }
+
+@media (max-width: 760px) {
+  .visitpage__grid { grid-template-columns: 1fr; gap: 26px; }
+}

@@ -1,0 +1,60 @@
+/* السكشن المثبّت */
+.stage { position: relative; height: var(--stage, 280vh); }
+.stage__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* بارالاكس: --v من صفر لـ واحد وانت نازل */
+.parallax { will-change: transform; transform: translate3d(0, calc((.5 - var(--v, .5)) * 2 * var(--shift, 80px)), 0); }
+
+/* ظهور مرة واحدة */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--rise, 26px), 0);
+  transition: opacity .8s var(--ease-out), transform .9s var(--ease-out);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* كلمة كلمة */
+.words { display: inline; }
+.words__mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block-end: .08em; }
+.words__word {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+  animation: wordIn .9s var(--ease-out) both;
+  animation-delay: var(--step, 0ms);
+}
+@keyframes wordIn { to { transform: none; } }
+
+/* الشريط اللي بيلف */
+.marquee { overflow: hidden; }
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marqueeMove var(--speed, 40s) linear infinite;
+}
+.marquee__run { display: flex; align-items: center; }
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-inline-end: 28px;
+  white-space: nowrap;
+}
+.marquee__dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .5; }
+.marquee--reverse .marquee__track { animation-direction: reverse; }
+@keyframes marqueeMove { to { transform: translate3d(-50%, 0, 0); } }
+[dir="rtl"] .marquee__track { animation-name: marqueeMoveRtl; }
+@keyframes marqueeMoveRtl { to { transform: translate3d(50%, 0, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .parallax { transform: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .words__word { transform: none; animation: none; }
+  .marquee__track { animation: none; }
+}

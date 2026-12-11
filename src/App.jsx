@@ -1,45 +1,34 @@
-import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
-import { useLang } from "./hooks/useLang.jsx";
 import Home from "./pages/Home.jsx";
 import Services from "./pages/Services.jsx";
-import ServiceDetail from "./pages/ServiceDetail.jsx";
+import Service from "./pages/Service.jsx";
 import Looks from "./pages/Looks.jsx";
 import Studio from "./pages/Studio.jsx";
-import Team from "./pages/Team.jsx";
-import TeamMember from "./pages/TeamMember.jsx";
-import Contact from "./pages/Contact.jsx";
-import "./styles/chrome.css";
+import Reviews from "./pages/Reviews.jsx";
+import Visit from "./pages/Visit.jsx";
+import { useLang } from "./hooks/useLang.jsx";
 
 export default function App() {
-  const { t } = useLang();
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
+  const { dir } = useLang();
   return (
-    <>
-      <a className="skip-link" href="#main">
-        {t.common.skip}
-      </a>
+    <div className="app" dir={dir}>
+      <a className="skip" href="#main">تخطَّ إلى المحتوى</a>
       <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/services/:slug" element={<ServiceDetail />} />
-        <Route path="/looks" element={<Looks />} />
-        <Route path="/studio" element={<Studio />} />
-        <Route path="/team" element={<Team />} />
-        <Route path="/team/:slug" element={<TeamMember />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="*" element={<Home />} />
-      </Routes>
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/:id" element={<Service />} />
+          <Route path="/looks" element={<Looks />} />
+          <Route path="/studio" element={<Studio />} />
+          <Route path="/reviews" element={<Reviews />} />
+          <Route path="/visit" element={<Visit />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </main>
       <Footer />
-      
-    </>
+    </div>
   );
 }

@@ -1,0 +1,37 @@
+.visit { padding-block: clamp(64px, 9vw, 130px); background: var(--ink); color: var(--on-ink); }
+.visit__inner {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.visit__lead { display: grid; gap: 16px; }
+.visit__lead .eyebrow { color: #ffb8d2; }
+.visit__title { font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1; }
+.visit__text { color: rgba(248, 236, 242, .72); max-width: 32ch; }
+.visit__lead .btn { justify-self: start; margin-block-start: 6px; }
+
+.visit__side { display: grid; gap: 26px; padding-block-start: 8px; }
+.visit__block h3 {
+  font-family: var(--font-body);
+  font-size: .7rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(248, 236, 242, .55);
+  margin-block-end: 8px;
+}
+.visit__block li, .visit__block p { font-size: .95rem; color: rgba(248, 236, 242, .9); }
+.visit__block ul { display: grid; gap: 3px; }
+.visit__maplink {
+  display: inline-block;
+  margin-block-start: 6px;
+  font-size: .82rem;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.visit__contacts a { border-color: rgba(248, 236, 242, .28); color: var(--on-ink); }
+.visit__contacts a:hover { background: var(--rose); border-color: var(--rose); color: var(--on-rose); }
+
+@media (max-width: 860px) {
+  .visit__inner { grid-template-columns: 1fr; }
+}

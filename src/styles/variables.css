@@ -1,42 +1,51 @@
+/* لوحة الألوان: بنفسجي غامق ووردي. غيّر القيم دي والموقع كله يتبعها. */
 :root {
-  --cream: #fbf6f0;
-  --cream-2: #f4ebe1;
-  --sand: #e8d8c7;
-  --ink: #241b1a;
-  --ink-soft: #5d4c48;
-  --line: #e0d0c0;
-  --rose: #b2605f;
-  --rose-deep: #8d4443;
-  --gold: #a8814b;
+  color-scheme: light;
 
-  --bg: var(--cream);
-  --bg-alt: var(--cream-2);
-  --surface: #fffdfa;
-  --text: var(--ink);
-  --text-soft: var(--ink-soft);
-  --border: var(--line);
-  --accent: var(--rose);
-  --accent-text: #fff8f3;
-  --shadow: 0 18px 40px -28px rgba(70, 40, 35, 0.45);
+  --font-body: "Tajawal", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Amiri", "Cormorant Garamond", Georgia, serif;
 
-  --font-body: "Tajawal", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Cormorant Garamond", "Tajawal", serif;
+  --bg: #fbf5f7;
+  --bg-2: #f3e6ec;
+  --surface: #ffffff;
+  --text: #1c0f1a;
+  --muted: #7b6373;
+  --line: rgba(28, 15, 26, .13);
+  --ink: #160b14;
+  --rose: #c01f5e;
+  --rose-hot: #e0357a;
+  --on-rose: #fff6f9;
+  --lilac: #6b3fa8;
+  --on-ink: #f8ecf2;
+  --shadow: 0 40px 90px -60px rgba(60, 10, 40, .55);
 
-  --wrap: 1160px;
-  --gutter: clamp(1.1rem, 4vw, 3.5rem);
-  --radius: 22px;
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --gutter: clamp(18px, 4vw, 56px);
+  --container: 1240px;
+  --header-h: 74px;
+  --radius: 3px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 
-:root[data-theme="dark"] {
-  --bg: #191214;
-  --bg-alt: #211a1c;
-  --surface: #241c1f;
-  --text: #f6ece6;
-  --text-soft: #c3aeaa;
-  --border: #3a2c30;
-  --accent: #d98c86;
-  --accent-text: #201416;
-  --line: #3a2c30;
-  --shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.8);
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #120812;
+  --bg-2: #1a0d18;
+  --surface: #1e1020;
+  --text: #f8ecf2;
+  --muted: #b9a2b0;
+  --line: rgba(248, 236, 242, .16);
+  --ink: #0a0509;
+  --rose: #ff5c97;
+  --rose-hot: #ff86b3;
+  --on-rose: #1a0711;
+  --lilac: #b79cff;
+  --on-ink: #f8ecf2;
+  --shadow: 0 40px 90px -60px rgba(0, 0, 0, .9);
+}
+
+/* في الإنجليزي العناوين بخط لاتيني رفيع بدل العربي. */
+html[lang="en"] {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Tajawal", "Segoe UI", system-ui, sans-serif;
 }

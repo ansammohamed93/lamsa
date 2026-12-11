@@ -5,8 +5,8 @@ const STORE_KEY = "lamsa:theme";
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "light";
-    return window.localStorage.getItem(STORE_KEY) || "light";
+    if (typeof window === "undefined") return "dark";
+    return window.localStorage.getItem(STORE_KEY) || "dark";
   });
 
   useEffect(() => {

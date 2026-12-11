@@ -1,0 +1,33 @@
+.atelier__grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.atelier__media { position: relative; }
+.atelier__big { overflow: hidden; border-radius: 2px; aspect-ratio: 4 / 3; }
+.atelier__big img { width: 100%; height: 112%; object-fit: cover; }
+.atelier__small {
+  position: absolute;
+  inset-block-end: -8%;
+  inset-inline-end: -6%;
+  width: 46%;
+  overflow: hidden;
+  border: 6px solid var(--bg);
+  border-radius: 2px;
+  aspect-ratio: 1;
+  box-shadow: var(--shadow);
+}
+.atelier__small img { width: 100%; height: 110%; object-fit: cover; }
+
+.atelier__panel { display: grid; gap: 16px; }
+.atelier__title { font-size: clamp(2rem, 4vw, 3.2rem); }
+.atelier__text { color: var(--muted); max-width: 40ch; }
+.atelier__facts { display: grid; gap: 18px; margin-block: 8px; padding-block: 18px; border-block: 1px solid var(--line); }
+.atelier__facts dt { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--rose); margin-block-end: 6px; }
+.atelier__facts dd { display: grid; gap: 2px; font-size: .95rem; }
+
+@media (max-width: 900px) {
+  .atelier__grid { grid-template-columns: 1fr; }
+  .atelier__small { width: 40%; inset-block-end: -6%; inset-inline-end: -2%; }
+}

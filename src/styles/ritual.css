@@ -1,0 +1,19 @@
+.ritual { background: var(--bg-2); }
+.ritual__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+}
+.ritual__step {
+  display: grid;
+  gap: 10px;
+  padding-block-start: 22px;
+  border-top: 1px solid var(--line);
+}
+.ritual__num { font-size: .72rem; letter-spacing: .18em; color: var(--rose); font-variant-numeric: tabular-nums; }
+.ritual__title { font-size: clamp(1.3rem, 2vw, 1.7rem); }
+.ritual__text { color: var(--muted); font-size: .95rem; max-width: 30ch; }
+
+@media (max-width: 760px) {
+  .ritual__list { grid-template-columns: 1fr; gap: 22px; }
+}

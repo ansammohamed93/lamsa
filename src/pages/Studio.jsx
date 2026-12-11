@@ -1,66 +1,55 @@
-import { Link } from "react-router-dom";
+import Reveal from "../motion/Reveal.jsx";
+import Parallax from "../motion/Parallax.jsx";
+import { SCENES, TEAM } from "../content/photos.js";
+import { site } from "../content/site.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
-import { site } from "../content/site.js";
-import Reveal from "../components/Reveal.jsx";
-import "../styles/pages.css";
+import "../styles/page-studio.css";
 
 export default function Studio() {
-  const { t, lang } = useLang();
-  const page = t.studio;
-  usePageTitle(t.nav.studio);
+  const { t, isAr } = useLang();
+  const p = t.studioPage;
+  usePageTitle(`${p.title} · ${t.common.name}`);
 
   return (
-    <main id="main" className="atelier">
-      <section className="atelier-statement">
-        <div className="wrap">
-          <p className="eyebrow">{page.eyebrow}</p>
-          <blockquote>{page.quote}</blockquote>
-        </div>
-      </section>
+    <div className="page page--studio">
+      <div className="container">
+        <header className="page__head">
+          <p className="eyebrow">{p.eyebrow}</p>
+          <h1 className="page__title">{p.title}</h1>
+          <p className="page__text">{p.text}</p>
+        </header>
+      </div>
 
-      <div className="wrap">
-        <div className="atelier-story">
-          <h1>{page.title}</h1>
-          <p>{page.text}</p>
-          <p className="atelier-place">{site.address[lang]}</p>
-        </div>
+      <Parallax className="studio__band" shift={-60}>
+        <img src={SCENES.interior} alt="" loading="eager" decoding="async" />
+      </Parallax>
 
-        <section className="atelier-figures">
-          <h2>{page.statsTitle}</h2>
-          <dl className="atelier-numbers">
-          {page.stats.map((stat) => (
-            <div key={stat.label}>
-              <dt>{stat.value}</dt>
-              <dd>{stat.label}</dd>
-            </div>
-          ))}
-          </dl>
+      <div className="container">
+        <section className="studio__space">
+          <Reveal>
+            <h2>{p.spaceTitle}</h2>
+            <p>{(isAr ? site.hours.ar : site.hours.en).join(" · ")}</p>
+            <p>{isAr ? site.area.ar : site.area.en}</p>
+          </Reveal>
+          <Parallax className="studio__small" shift={40}>
+            <img src={SCENES.interiorDark} alt="" loading="lazy" decoding="async" />
+          </Parallax>
         </section>
 
-        <section className="atelier-notes">
-          <ol>
-            {page.features.map((feature, index) => (
-              <Reveal as="li" key={feature.title} delay={index * 70}>
-                <span className="atelier-notes__no" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
+        <section className="studio__team">
+          <h2>{p.teamTitle}</h2>
+          <ul>
+            {t.team.members.map((member, i) => (
+              <Reveal as="li" key={member.name} delay={i * 80}>
+                <img src={TEAM[i]} alt={member.name} loading="lazy" decoding="async" />
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
               </Reveal>
             ))}
-          </ol>
+          </ul>
         </section>
-
-        <div className="atelier-cta">
-          <Link to="/team" className="btn">
-            {t.nav.team}
-          </Link>
-          <Link to="/contact" className="btn btn-ghost">
-            {t.common.book}
-          </Link>
-        </div>
       </div>
-    </main>
+    </div>
   );
 }

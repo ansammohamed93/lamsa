@@ -1,0 +1,10 @@
+.ticker {
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+  font-size: clamp(.85rem, 1.3vw, 1.05rem);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--bg);
+}
+.ticker .marquee__item { gap: 22px; padding-inline-end: 22px; }
