@@ -70,21 +70,6 @@ export default function TouchMap() {
           <p className="eyebrow">{c.eyebrow}</p>
           <h2 className="touch__title">{c.title}</h2>
           <p className="touch__text">{c.text}</p>
-
-          <ol className="touch__list">
-            {c.points.map((p, i) => (
-              <li
-                className="touch__item"
-                key={p.label}
-                style={{ "--t": (i * 0.9) / c.points.length }}
-              >
-                <span className="touch__item-num">{String(i + 1).padStart(2, "0")}</span>
-                <span className="touch__item-label">{p.label}</span>
-                <span className="touch__item-service">{p.service}</span>
-                <span className="touch__item-time">{p.minutes} {t.common.min}</span>
-              </li>
-            ))}
-          </ol>
         </div>
 
         <div
@@ -136,6 +121,21 @@ export default function TouchMap() {
             {c.hint}
           </span>
         </div>
+        <ol className="touch__list">
+          {c.points.map((p, i) => (
+            <li
+              className="touch__item"
+              key={p.label}
+              style={{ "--t": (i * 0.9) / c.points.length }}
+            >
+              <span className="touch__item-num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="touch__item-label">{p.label}</span>
+              <span className="touch__item-service">{p.service}</span>
+              <span className="touch__item-time">{p.minutes} {t.common.min}</span>
+            </li>
+          ))}
+        </ol>
+
       </div>
     </section>
   );

@@ -2,9 +2,13 @@
 .touch__inner {
   display: grid;
   grid-template-columns: .95fr 1.05fr;
-  gap: clamp(28px, 5vw, 76px);
+  grid-template-areas: "copy stage" "list stage";
+  gap: 20px clamp(28px, 5vw, 76px);
   align-items: center;
 }
+.touch__copy { grid-area: copy; align-self: end; }
+.touch__list { grid-area: list; align-self: start; }
+.touch__stage { grid-area: stage; }
 .touch__copy { display: grid; gap: 16px; }
 .touch__title { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02; }
 .touch__text { color: var(--muted); max-width: 38ch; }
@@ -108,7 +112,6 @@
 @keyframes hintSlide { 0% { transform: scaleX(.3); opacity: .4; } 55% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 
 @media (max-width: 900px) {
-  .touch__inner { grid-template-columns: 1fr; }
+  .touch__inner { grid-template-columns: 1fr; grid-template-areas: "copy" "stage" "list"; gap: 22px; }
   .touch__stage { max-height: none; width: 100%; }
-  .touch__list { order: 2; }
 }
