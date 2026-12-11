@@ -127,10 +127,10 @@
   opacity: .34;
   transition: opacity .3s linear;
 }
-.hero__rail-item--0 { opacity: calc(1 - clamp(0, calc((var(--p, 0) - .26) * 6), 1) * .66); }
-.hero__rail-item--1 { opacity: calc(.34 + clamp(0, calc((var(--p, 0) - .28) * 6), 1) * .66 - clamp(0, calc((var(--p, 0) - .6) * 6), 1) * .66); }
-.hero__rail-item--2 { opacity: calc(.34 + clamp(0, calc((var(--p, 0) - .62) * 6), 1) * .66); }
-.hero__rail-num { font-variant-numeric: tabular-nums; opacity: .7; }
+.hero__rail-item--0 { opacity: calc(1 - clamp(0, calc((var(--p, 0) - .26) * 6), 1) * .38); }
+.hero__rail-item--1 { opacity: calc(.62 + clamp(0, calc((var(--p, 0) - .28) * 6), 1) * .38 - clamp(0, calc((var(--p, 0) - .6) * 6), 1) * .38); }
+.hero__rail-item--2 { opacity: calc(.62 + clamp(0, calc((var(--p, 0) - .62) * 6), 1) * .38); }
+.hero__rail-num { font-variant-numeric: tabular-nums; color: #ff9dc0; }
 
 .hero__cue {
   position: absolute;
